@@ -3,6 +3,8 @@
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { carData } from "@/data/carData";
 import { useRef, useState, useEffect } from "react";
+import { useLoading } from "./LoadingProvider";
+
 
 export default function Hero() {
     const containerRef = useRef<HTMLElement>(null);
@@ -16,26 +18,48 @@ export default function Hero() {
         offset: ["start start", "end end"],
     });
 
+    const { setProgress, setLoaded } = useLoading();
+
     // Preload images
     useEffect(() => {
         const frameCount = 240;
+        const galleryImages = ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"];
+        const totalToLoad = frameCount + galleryImages.length;
         const loadedImages: HTMLImageElement[] = [];
         let loadedCount = 0;
 
+        const handleImageLoad = () => {
+            loadedCount++;
+            const currentProgress = Math.round((loadedCount / totalToLoad) * 100);
+            setProgress(currentProgress);
+
+            if (loadedCount === totalToLoad) {
+                setImagesLoaded(true);
+                setLoaded(true);
+            }
+        };
+
+        // Preload frames
         for (let i = 1; i <= frameCount; i++) {
             const img = new Image();
             const frameNumber = i.toString().padStart(3, "0");
             img.src = `/frames/ezgif-frame-${frameNumber}.jpg`;
-            img.onload = () => {
-                loadedCount++;
-                if (loadedCount === frameCount) {
-                    setImagesLoaded(true);
-                }
-            };
+            img.onload = handleImageLoad;
+            img.onerror = handleImageLoad;
             loadedImages.push(img);
         }
+
+        // Preload gallery images
+        galleryImages.forEach(src => {
+            const img = new Image();
+            img.src = `/img/${src}`;
+            img.onload = handleImageLoad;
+            img.onerror = handleImageLoad;
+        });
+
         setImages(loadedImages);
-    }, []);
+    }, [setProgress, setLoaded]);
+
 
     const [isScrolling, setIsScrolling] = useState(false);
     const scrollTimeout = useRef<NodeJS.Timeout | null>(null);

@@ -2,6 +2,8 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
+import { useLoading } from "./LoadingProvider";
+
 import ReactorKnob from "@/components/ui/control-knob";
 
 const statusMessages = [
@@ -17,7 +19,8 @@ const statusMessages = [
 export default function Preloader() {
     const [isLoading, setIsLoading] = useState(false);
     const [statusIndex, setStatusIndex] = useState(0);
-    const [progress, setProgress] = useState(0);
+    const { progress, isLoaded } = useLoading();
+
 
 
     useEffect(() => {
@@ -28,31 +31,24 @@ export default function Preloader() {
 
         const timer = setTimeout(() => setIsLoading(true), 0);
 
-
-
         const interval = setInterval(() => {
             setStatusIndex((prev) => (prev < statusMessages.length - 1 ? prev + 1 : prev));
         }, 800);
 
-        // Progress simulation
-        const progressInterval = setInterval(() => {
-            setProgress((prev) => {
-                if (prev >= 100) {
-                    clearInterval(progressInterval);
-                    sessionStorage.setItem("mustang_preloaded", "true");
-                    setTimeout(() => setIsLoading(false), 800);
-                    return 100;
-                }
-                return prev + 1;
-            });
-        }, 40);
-
         return () => {
             clearInterval(interval);
-            clearInterval(progressInterval);
             if (timer) clearTimeout(timer);
         };
     }, []);
+
+    // Effect to handle completion
+    useEffect(() => {
+        if (isLoaded && isLoading) {
+            sessionStorage.setItem("mustang_preloaded", "true");
+            const timeout = setTimeout(() => setIsLoading(false), 800);
+            return () => clearTimeout(timeout);
+        }
+    }, [isLoaded, isLoading]);
 
 
     return (

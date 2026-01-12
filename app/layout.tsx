@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   description: "Experience the golden age of American Muscle.",
 };
 
+import { LoadingProvider } from "@/components/LoadingProvider";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -30,7 +32,9 @@ export default function RootLayout({
       <body
         className={`${anton.variable} ${robotoSlab.variable} antialiased bg-charcoal text-vintage-white`}
       >
-        {children}
+        <LoadingProvider>
+          {children}
+        </LoadingProvider>
       </body>
     </html>
   );

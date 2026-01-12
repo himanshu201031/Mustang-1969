@@ -1,0 +1,55 @@
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\app\heritage\page.tsx
+  168:38  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\app\models\page.tsx
+  5:18  warning  'useScroll' is defined but never used     @typescript-eslint/no-unused-vars
+  5:29  warning  'useTransform' is defined but never used  @typescript-eslint/no-unused-vars
+  8:10  warning  'useRef' is defined but never used        @typescript-eslint/no-unused-vars
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\components\EngineeringSection.tsx
+  3:18  warning  'useScroll' is defined but never used     @typescript-eslint/no-unused-vars
+  3:29  warning  'useTransform' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\components\Footer.tsx
+   5:10  warning  'motion' is defined but never used                               @typescript-eslint/no-unused-vars
+  25:69  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  25:96  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\components\Hero.tsx
+  110:59  warning  'latest' is defined but never used                                                                                                                      @typescript-eslint/no-unused-vars
+  209:46  error    React Hook "useTransform" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function  react-hooks/rules-of-hooks
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\components\ModelShowcase.tsx
+  69:40  error  React Hook "useTransform" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function  react-hooks/rules-of-hooks
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\components\Preloader.tsx
+  25:13  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\components\Preloader.tsx:25:13
+  23 |         // Skip preloader if already seen in this session
+  24 |         if (sessionStorage.getItem("mustang_preloaded")) {
+> 25 |             setIsLoading(false);
+     |             ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  26 |             return;
+  27 |         }
+  28 |  react-hooks/set-state-in-effect
+  52:8   warning  React Hook useEffect has a missing dependency: 'statusMessages.length'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react-hooks/exhaustive-deps
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\components\ui\control-knob.tsx
+    3:10  warning  'cn' is defined but never used                   @typescript-eslint/no-unused-vars
+   39:11  warning  'lightBlur' is assigned a value but never used   @typescript-eslint/no-unused-vars
+   44:44  warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+   64:17  error    'rads' is never reassigned. Use 'const' instead  prefer-const
+  185:66  error    Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  204:43  error    Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+
+??? 20 problems (9 errors, 11 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

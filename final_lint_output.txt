@@ -1,0 +1,30 @@
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\components\Hero.tsx
+  110:59  warning  'latest' is defined but never used        @typescript-eslint/no-unused-vars
+  289:64  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  302:57  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  302:90  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\components\ModelShowcase.tsx
+  88:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\components\Preloader.tsx
+  29:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\himan\OneDrive\Desktop\Mustang\mustang-web\components\Preloader.tsx:29:9
+  27 |         }
+  28 |
+> 29 |         setIsLoading(true);
+     |         ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  30 |
+  31 |
+  32 |         const interval = setInterval(() => {  react-hooks/set-state-in-effect
+
+??? 6 problems (5 errors, 1 warning)
+

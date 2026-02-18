@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Roboto_Slab } from "next/font/google"; // Using Google Fonts directly instead of fontsource for Next.js opt
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const anton = Anton({
@@ -35,6 +36,7 @@ export default function RootLayout({
         <LoadingProvider>
           {children}
         </LoadingProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
